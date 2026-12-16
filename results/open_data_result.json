@@ -1,0 +1,108 @@
+{
+  "outcome": "NOT_ENOUGH_DATA",
+  "state": "WAITING_DATA",
+  "rule": "MISSING_EVIDENCE",
+  "reason": "Не все условия подтверждены или нет независимых доказательств",
+  "mode": "open",
+  "policy_id": "AG-OPEN-PLACEHOLDER",
+  "event_id": "DROUGHT-OMSK-2026",
+  "checks": {
+    "U1": {
+      "status": "missing",
+      "verified_ids": [],
+      "negative_ids": []
+    },
+    "U2": {
+      "status": "missing",
+      "verified_ids": [],
+      "negative_ids": []
+    },
+    "U3": {
+      "status": "missing",
+      "verified_ids": [],
+      "negative_ids": []
+    }
+  },
+  "independent_count": 0,
+  "independent_ids": [],
+  "missing": [
+    "U2: действующий реальный полис и подтверждение страховщика",
+    "Точная дата события конкретного хозяйства (10.07.2026 — модельная)",
+    "U1: Проверенный акт ЧС и подтверждение его территории",
+    "U2: Подтверждение действующего полиса",
+    "U3: Подтверждение ущерба конкретному застрахованному хозяйству",
+    "Не менее двух подтверждений от разных организаций, с разными методами и первоисточниками"
+  ],
+  "advance_calculated_kopecks": 30000000,
+  "transferred_kopecks": 0,
+  "wallet_before": {
+    "insurer": 200000000,
+    "farmer": 0
+  },
+  "wallet_after": {
+    "insurer": 200000000,
+    "farmer": 0
+  },
+  "states": [
+    "POLICY_ACTIVE",
+    "EVENT_REPORTED",
+    "CHECKING",
+    "WAITING_DATA"
+  ],
+  "log": [
+    {
+      "rule": "STATE",
+      "detail": "POLICY_ACTIVE → EVENT_REPORTED"
+    },
+    {
+      "rule": "STATE",
+      "detail": "EVENT_REPORTED → CHECKING"
+    },
+    {
+      "rule": "INPUT",
+      "detail": "Событие 2026-07-10; акт 2026-08-04; полис 2026-05-01—2026-09-30; режим open"
+    },
+    {
+      "rule": "EVIDENCE_SKIPPED",
+      "detail": "E-001: Статус unverified"
+    },
+    {
+      "rule": "EVIDENCE_SKIPPED",
+      "detail": "E-002: Статус unverified"
+    },
+    {
+      "rule": "EVIDENCE_SKIPPED",
+      "detail": "E-003: Статус unverified"
+    },
+    {
+      "rule": "INDEPENDENCE",
+      "detail": "Независимые подтверждения: 0; ID: нет"
+    },
+    {
+      "rule": "CONDITION",
+      "detail": "U1: missing; подтверждения []; отрицательные []"
+    },
+    {
+      "rule": "CONDITION",
+      "detail": "U2: missing; подтверждения []; отрицательные []"
+    },
+    {
+      "rule": "CONDITION",
+      "detail": "U3: missing; подтверждения []; отрицательные []"
+    },
+    {
+      "rule": "STATE",
+      "detail": "CHECKING → WAITING_DATA"
+    },
+    {
+      "rule": "MISSING_EVIDENCE",
+      "detail": "Не все условия подтверждены или нет независимых доказательств"
+    },
+    {
+      "rule": "WALLET",
+      "detail": "Перевод 0.00 руб.; баланс страховщика 2,000,000.00, фермера 0.00"
+    }
+  ],
+  "notes": [],
+  "already_paid": false
+}

@@ -1,0 +1,102 @@
+{
+  "policy": {
+    "policy_id": "AG-OPEN-PLACEHOLDER",
+    "region": "Омская область",
+    "district": "Шербакульский",
+    "crop": "Яровая пшеница",
+    "area_ha": 100,
+    "land_category": "земли сельскохозяйственного назначения",
+    "program": "Страхование на случай ЧС",
+    "covered_chs": true,
+    "start_date": "2026-05-01",
+    "end_date": "2026-09-30",
+    "insured_sum": 1000000,
+    "advance_rate": "0.30",
+    "is_synthetic": true
+  },
+  "event": {
+    "event_id": "DROUGHT-OMSK-2026",
+    "act_id": "ACT-108R-2026",
+    "event_date": "2026-07-10",
+    "act_date": "2026-08-04",
+    "is_synthetic": true,
+    "description": "Засуха; 10.07 — модельное допущение, не установленная дата гибели урожая"
+  },
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "condition": "U1",
+      "issuer": "Губернатор Омской области",
+      "source_type": "legal_act",
+      "method": "правовой акт",
+      "primary_source_id": "ACT-108R-2026",
+      "date": "2026-08-04",
+      "territory": {
+        "region": "Омская область",
+        "districts": [
+          "*"
+        ],
+        "land_categories": [
+          "земли сельскохозяйственного назначения"
+        ]
+      },
+      "event_id": "DROUGHT-OMSK-2026",
+      "status": "unverified",
+      "conclusion": "supports",
+      "is_synthetic": false,
+      "url": "https://publication.pravo.gov.ru/document/5500202608040002",
+      "description": "Ссылка найдена командой; реквизиты, дата сообщения и охват подлежат сверке Радмилой",
+      "act_id": "ACT-108R-2026"
+    },
+    {
+      "evidence_id": "E-002",
+      "condition": "U1",
+      "issuer": "ГУ МЧС по Омской области",
+      "source_type": "official_notice",
+      "method": "публикация акта",
+      "primary_source_id": "ACT-108R-2026",
+      "date": "2026-08-05",
+      "territory": {
+        "region": "Омская область",
+        "districts": [
+          "*"
+        ],
+        "land_categories": [
+          "земли сельскохозяйственного назначения"
+        ]
+      },
+      "event_id": "DROUGHT-OMSK-2026",
+      "status": "unverified",
+      "conclusion": "supports",
+      "is_synthetic": false,
+      "url": "https://55.mchs.gov.ru/deyatelnost/press-centr/operativnaya-informaciya/5805841",
+      "description": "Ссылка найдена командой; реквизиты, дата сообщения и охват подлежат сверке Радмилой",
+      "act_id": "ACT-108R-2026"
+    },
+    {
+      "evidence_id": "E-003",
+      "condition": "U3",
+      "issuer": "Copernicus",
+      "source_type": "satellite",
+      "method": "дистанционное зондирование",
+      "primary_source_id": "SENTINEL2-STUDY-AREA",
+      "date": "2026-08-09",
+      "territory": {
+        "region": "Омская область",
+        "districts": [
+          "Шербакульский"
+        ],
+        "land_categories": [
+          "земли сельскохозяйственного назначения"
+        ]
+      },
+      "event_id": "DROUGHT-OMSK-2026",
+      "status": "unverified",
+      "conclusion": "context",
+      "is_synthetic": false,
+      "url": "https://browser.dataspace.copernicus.eu/",
+      "description": "Реальные снимки территории, не доказана связь с конкретным полисом",
+      "policy_id": "AG-OPEN-PLACEHOLDER"
+    }
+  ]
+}

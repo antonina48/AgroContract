@@ -1,0 +1,122 @@
+{
+  "outcome": "MANUAL_REVIEW",
+  "state": "MANUAL_REVIEW",
+  "rule": "DAMAGE_CONFLICT",
+  "reason": "Есть отрицательные или противоречивые сведения об ущербе; нужна экспертная оценка",
+  "mode": "demo",
+  "policy_id": "AG-2026-005",
+  "event_id": "DROUGHT-OMSK-2026",
+  "checks": {
+    "U1": {
+      "status": "confirmed",
+      "verified_ids": [
+        "E-001",
+        "E-002"
+      ],
+      "negative_ids": []
+    },
+    "U2": {
+      "status": "confirmed",
+      "verified_ids": [
+        "E-004"
+      ],
+      "negative_ids": []
+    },
+    "U3": {
+      "status": "conflict",
+      "verified_ids": [
+        "E-005"
+      ],
+      "negative_ids": [
+        "E-003"
+      ]
+    }
+  },
+  "independent_count": 3,
+  "independent_ids": [
+    "E-001",
+    "E-004",
+    "E-005"
+  ],
+  "missing": [],
+  "advance_calculated_kopecks": 30000000,
+  "transferred_kopecks": 0,
+  "wallet_before": {
+    "insurer": 200000000,
+    "farmer": 0
+  },
+  "wallet_after": {
+    "insurer": 200000000,
+    "farmer": 0
+  },
+  "states": [
+    "POLICY_ACTIVE",
+    "EVENT_REPORTED",
+    "CHECKING",
+    "MANUAL_REVIEW"
+  ],
+  "log": [
+    {
+      "rule": "STATE",
+      "detail": "POLICY_ACTIVE → EVENT_REPORTED"
+    },
+    {
+      "rule": "STATE",
+      "detail": "EVENT_REPORTED → CHECKING"
+    },
+    {
+      "rule": "INPUT",
+      "detail": "Событие 2026-07-10; акт 2026-08-04; полис 2026-05-01—2026-09-30; режим demo"
+    },
+    {
+      "rule": "EVIDENCE",
+      "detail": "E-001: принято (U1, supports)"
+    },
+    {
+      "rule": "EVIDENCE",
+      "detail": "E-002: принято (U1, supports)"
+    },
+    {
+      "rule": "EVIDENCE",
+      "detail": "E-004: принято (U2, supports)"
+    },
+    {
+      "rule": "EVIDENCE",
+      "detail": "E-005: принято (U3, supports)"
+    },
+    {
+      "rule": "EVIDENCE",
+      "detail": "E-003: принято (U3, contradicts)"
+    },
+    {
+      "rule": "INDEPENDENCE",
+      "detail": "Независимые подтверждения: 3; ID: E-001, E-004, E-005"
+    },
+    {
+      "rule": "CONDITION",
+      "detail": "U1: confirmed; подтверждения ['E-001', 'E-002']; отрицательные []"
+    },
+    {
+      "rule": "CONDITION",
+      "detail": "U2: confirmed; подтверждения ['E-004']; отрицательные []"
+    },
+    {
+      "rule": "CONDITION",
+      "detail": "U3: conflict; подтверждения ['E-005']; отрицательные ['E-003']"
+    },
+    {
+      "rule": "STATE",
+      "detail": "CHECKING → MANUAL_REVIEW"
+    },
+    {
+      "rule": "DAMAGE_CONFLICT",
+      "detail": "Есть отрицательные или противоречивые сведения об ущербе; нужна экспертная оценка"
+    },
+    {
+      "rule": "WALLET",
+      "detail": "Перевод 0.00 руб.; баланс страховщика 2,000,000.00, фермера 0.00"
+    }
+  ],
+  "notes": [],
+  "already_paid": false
+}

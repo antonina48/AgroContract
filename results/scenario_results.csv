@@ -1,0 +1,6 @@
+﻿scenario,description,expected,actual,passed,transfer_rub,independent_count,state,reason
+1,Все условия выполнены,PAY_ADVANCE,PAY_ADVANCE,True,300000.0,3,ADVANCE_PAID,"U1, U2, U3 подтверждены; независимость проверена; аванс перечислен в симуляции"
+2,Полис закончился 30.06.2026,NO_PAY,NO_PAY,True,0.0,0,REJECTED,Дата события вне периода страхования
+3,Район вне зоны ЧС (тестовый акт),NO_PAY,NO_PAY,True,0.0,2,REJECTED,Проверенный акт не охватывает территорию хозяйства или опровергает ЧС
+4,Ущерб unverified,NOT_ENOUGH_DATA,NOT_ENOUGH_DATA,True,0.0,2,WAITING_DATA,Не все условия подтверждены или нет независимых доказательств
+5,Противоречивые сведения об ущербе,MANUAL_REVIEW,MANUAL_REVIEW,True,0.0,3,MANUAL_REVIEW,Есть отрицательные или противоречивые сведения об ущербе; нужна экспертная оценка

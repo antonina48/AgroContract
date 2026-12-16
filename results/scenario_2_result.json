@@ -1,0 +1,73 @@
+{
+  "outcome": "NO_PAY",
+  "state": "REJECTED",
+  "rule": "POLICY_DATE",
+  "reason": "Дата события вне периода страхования",
+  "mode": "demo",
+  "policy_id": "AG-2026-002",
+  "event_id": "DROUGHT-OMSK-2026",
+  "checks": {
+    "U1": {
+      "status": "missing",
+      "verified_ids": [],
+      "negative_ids": []
+    },
+    "U2": {
+      "status": "failed",
+      "verified_ids": [],
+      "negative_ids": []
+    },
+    "U3": {
+      "status": "missing",
+      "verified_ids": [],
+      "negative_ids": []
+    }
+  },
+  "independent_count": 0,
+  "independent_ids": [],
+  "missing": [],
+  "advance_calculated_kopecks": 30000000,
+  "transferred_kopecks": 0,
+  "wallet_before": {
+    "insurer": 200000000,
+    "farmer": 0
+  },
+  "wallet_after": {
+    "insurer": 200000000,
+    "farmer": 0
+  },
+  "states": [
+    "POLICY_ACTIVE",
+    "EVENT_REPORTED",
+    "CHECKING",
+    "REJECTED"
+  ],
+  "log": [
+    {
+      "rule": "STATE",
+      "detail": "POLICY_ACTIVE → EVENT_REPORTED"
+    },
+    {
+      "rule": "STATE",
+      "detail": "EVENT_REPORTED → CHECKING"
+    },
+    {
+      "rule": "INPUT",
+      "detail": "Событие 2026-07-10; акт 2026-08-04; полис 2026-05-01—2026-06-30; режим demo"
+    },
+    {
+      "rule": "STATE",
+      "detail": "CHECKING → REJECTED"
+    },
+    {
+      "rule": "POLICY_DATE",
+      "detail": "Дата события вне периода страхования"
+    },
+    {
+      "rule": "WALLET",
+      "detail": "Перевод 0.00 руб.; баланс страховщика 2,000,000.00, фермера 0.00"
+    }
+  ],
+  "notes": [],
+  "already_paid": false
+}

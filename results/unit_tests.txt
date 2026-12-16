@@ -1,0 +1,22 @@
+test_duplicate_ids (test_contract.ContractTests.test_duplicate_ids) ... ok
+test_duplicate_primary_source (test_contract.ContractTests.test_duplicate_primary_source) ... ok
+test_five_mandatory (test_contract.ContractTests.test_five_mandatory) ... ok
+test_independent_org_method (test_contract.ContractTests.test_independent_org_method) ... ok
+test_insufficient_funds (test_contract.ContractTests.test_insufficient_funds) ... ok
+test_invalid_input (test_contract.ContractTests.test_invalid_input) ... ok
+test_manual_retry (test_contract.ContractTests.test_manual_retry) ... ok
+test_missing_sources (test_contract.ContractTests.test_missing_sources) ... ok
+test_no_coverage (test_contract.ContractTests.test_no_coverage) ... ok
+test_old_image_or_report (test_contract.ContractTests.test_old_image_or_report) ... ok
+test_open_data (test_contract.ContractTests.test_open_data) ... ok
+test_own_trap (test_contract.ContractTests.test_own_trap) ... ok
+test_repeated_payment (test_contract.ContractTests.test_repeated_payment) ... ok
+test_satellite_only (test_contract.ContractTests.test_satellite_only) ... ok
+test_waiting_retry (test_contract.ContractTests.test_waiting_retry) ... ok
+test_wrong_act (test_contract.ContractTests.test_wrong_act) ... ok
+test_wrong_policy (test_contract.ContractTests.test_wrong_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.005s
+
+OK
