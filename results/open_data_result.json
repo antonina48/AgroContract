@@ -8,8 +8,11 @@
   "event_id": "DROUGHT-OMSK-2026",
   "checks": {
     "U1": {
-      "status": "missing",
-      "verified_ids": [],
+      "status": "confirmed",
+      "verified_ids": [
+        "E-001",
+        "E-002"
+      ],
       "negative_ids": []
     },
     "U2": {
@@ -23,12 +26,13 @@
       "negative_ids": []
     }
   },
-  "independent_count": 0,
-  "independent_ids": [],
+  "independent_count": 1,
+  "independent_ids": [
+    "E-001"
+  ],
   "missing": [
     "U2: действующий реальный полис и подтверждение страховщика",
     "Точная дата события конкретного хозяйства (10.07.2026 — модельная)",
-    "U1: Проверенный акт ЧС и подтверждение его территории",
     "U2: Подтверждение действующего полиса",
     "U3: Подтверждение ущерба конкретному застрахованному хозяйству",
     "Не менее двух подтверждений от разных организаций, с разными методами и первоисточниками"
@@ -63,24 +67,28 @@
       "detail": "Событие 2026-07-10; акт 2026-08-04; полис 2026-05-01—2026-09-30; режим open"
     },
     {
-      "rule": "EVIDENCE_SKIPPED",
-      "detail": "E-001: Статус unverified"
+      "rule": "EVIDENCE",
+      "detail": "E-001: принято (U1, supports)"
     },
     {
-      "rule": "EVIDENCE_SKIPPED",
-      "detail": "E-002: Статус unverified"
+      "rule": "EVIDENCE",
+      "detail": "E-002: принято (U1, supports)"
     },
     {
       "rule": "EVIDENCE_SKIPPED",
       "detail": "E-003: Статус unverified"
     },
     {
+      "rule": "EVIDENCE_SKIPPED",
+      "detail": "E-006: Контекст, не закрывает условие"
+    },
+    {
       "rule": "INDEPENDENCE",
-      "detail": "Независимые подтверждения: 0; ID: нет"
+      "detail": "Независимые подтверждения: 1; ID: E-001"
     },
     {
       "rule": "CONDITION",
-      "detail": "U1: missing; подтверждения []; отрицательные []"
+      "detail": "U1: confirmed; подтверждения ['E-001', 'E-002']; отрицательные []"
     },
     {
       "rule": "CONDITION",

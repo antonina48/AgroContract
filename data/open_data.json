@@ -1,3 +1,4 @@
+
 {
   "policy": {
     "policy_id": "AG-OPEN-PLACEHOLDER",
@@ -20,7 +21,7 @@
     "event_date": "2026-07-10",
     "act_date": "2026-08-04",
     "is_synthetic": true,
-    "description": "Засуха; 10.07 — модельное допущение, не установленная дата гибели урожая"
+    "description": "Засуха и суховей. Дата 10.07.2026 является модельным допущением."
   },
   "evidence": [
     {
@@ -33,44 +34,36 @@
       "date": "2026-08-04",
       "territory": {
         "region": "Омская область",
-        "districts": [
-          "*"
-        ],
-        "land_categories": [
-          "земли сельскохозяйственного назначения"
-        ]
+        "districts": ["*"],
+        "land_categories": ["земли сельскохозяйственного назначения"]
       },
       "event_id": "DROUGHT-OMSK-2026",
-      "status": "unverified",
+      "status": "verified",
       "conclusion": "supports",
       "is_synthetic": false,
       "url": "https://publication.pravo.gov.ru/document/5500202608040002",
-      "description": "Ссылка найдена командой; реквизиты, дата сообщения и охват подлежат сверке Радмилой",
+      "description": "Распоряжение № 108-р устанавливает региональный режим ЧС на сельскохозяйственных землях, задействованных в производстве. Принадлежность конкретного застрахованного поля не подтверждена.",
       "act_id": "ACT-108R-2026"
     },
     {
       "evidence_id": "E-002",
       "condition": "U1",
-      "issuer": "ГУ МЧС по Омской области",
+      "issuer": "ГУ МЧС России по Омской области",
       "source_type": "official_notice",
       "method": "публикация акта",
       "primary_source_id": "ACT-108R-2026",
       "date": "2026-08-05",
       "territory": {
         "region": "Омская область",
-        "districts": [
-          "*"
-        ],
-        "land_categories": [
-          "земли сельскохозяйственного назначения"
-        ]
+        "districts": ["*"],
+        "land_categories": ["земли сельскохозяйственного назначения"]
       },
       "event_id": "DROUGHT-OMSK-2026",
-      "status": "unverified",
+      "status": "verified",
       "conclusion": "supports",
       "is_synthetic": false,
       "url": "https://55.mchs.gov.ru/deyatelnost/press-centr/operativnaya-informaciya/5805841",
-      "description": "Ссылка найдена командой; реквизиты, дата сообщения и охват подлежат сверке Радмилой",
+      "description": "Подтверждение введения режима ЧС. Имеет общий первоисточник с E-001.",
       "act_id": "ACT-108R-2026"
     },
     {
@@ -83,20 +76,35 @@
       "date": "2026-08-09",
       "territory": {
         "region": "Омская область",
-        "districts": [
-          "Шербакульский"
-        ],
-        "land_categories": [
-          "земли сельскохозяйственного назначения"
-        ]
+        "districts": ["Шербакульский"],
+        "land_categories": ["земли сельскохозяйственного назначения"]
       },
       "event_id": "DROUGHT-OMSK-2026",
       "status": "unverified",
       "conclusion": "context",
       "is_synthetic": false,
       "url": "https://browser.dataspace.copernicus.eu/",
-      "description": "Реальные снимки территории, не доказана связь с конкретным полисом",
-      "policy_id": "AG-OPEN-PLACEHOLDER"
+      "description": "Полигон 361 га возле озера Эбейты, Sentinel-2 L2A, T42UXF. Пик NDVI снизился с 0.70 до 0.35. Облачность над полем в 2026 году 0%. Ущерб конкретного страхователя и причина снижения NDVI не подтверждены."
+    },
+    {
+      "evidence_id": "E-006",
+      "condition": "U3",
+      "issuer": "Росгидромет",
+      "source_type": "weather",
+      "method": "метеорологические наблюдения",
+      "primary_source_id": "ROSHYDROMET-20260622",
+      "date": "2026-06-22",
+      "territory": {
+        "region": "Омская область",
+        "districts": ["Шербакульский"],
+        "land_categories": ["земли сельскохозяйственного назначения"]
+      },
+      "event_id": "DROUGHT-OMSK-2026",
+      "status": "verified",
+      "conclusion": "context",
+      "is_synthetic": false,
+      "url": "https://www.meteorf.gov.ru/special/press/news/44219/",
+      "description": "Суховей в Шербакульском районе 8–12 июня 2026 года. Независимый метеорологический контекст, не подтверждающий гибель урожая конкретного хозяйства."
     }
   ]
 }

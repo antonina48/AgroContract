@@ -2,6 +2,7 @@
 import json, hashlib
 from pathlib import Path
 import streamlit as st
+import pandas as pd
 from contract import Engine
 from scenarios import EXPECTED,LABELS,scenario,open_data,our_trap
 BASE=Path(__file__).resolve().parent
@@ -111,32 +112,121 @@ with main:
         if isinstance(rows,list):
             st.subheader("Входные подтверждения")
             st.dataframe([{"ID":r.get("evidence_id"),"Условие":r.get("condition"),"Организация":r.get("issuer"),"Метод":r.get("method"),"Дата":r.get("date"),"Статус":r.get("status"),"Первоисточник":r.get("primary_source_id"),"Синтетическое":r.get("is_synthetic"),"Ссылка":r.get("url")} for r in rows if isinstance(r,dict)],use_container_width=True,hide_index=True)
+
 with satellite:
     st.header("Sentinel-2 L2A · NDVI")
-    st.warning("Первоначальные снимки Анны: облачность из имён файлов, рамки и статистика уточняются. Замените изображения и metadata.json после проверки. Они не доказывают страховой ущерб конкретного хозяйства.")
-    try:
-        metadata=json.loads((BASE/"assets"/"metadata.json").read_text(encoding="utf-8-sig"))
-        cols=st.columns(2)
-        for i,row in enumerate(metadata):
-            path=BASE/"assets"/Path(row["file"]).name
-            with cols[i%2]:
-                st.markdown(f"**{row['date']}**")
-                if path.is_file():st.image(str(path),use_container_width=True)
-                else:st.caption("Файл ещё не добавлен: "+path.name)
-                st.caption(f"Облачность сцены: {row.get('cloud_percent','неизвестно')}%; {row.get('note','')}")
-    except (OSError,ValueError,KeyError,TypeError) as exc: st.error(f"Проверьте assets/metadata.json: {exc}")
-    chart=BASE/"assets"/"ndvi_comparison.png"
-    if chart.is_file():st.image(str(chart),caption="График от ГИС-аналитика; методика и ограничения — в карточке события")
-    else:st.caption("Сезонный график не добавлен. Не подставляем оценочные пики гистограмм как средние NDVI.")
-    st.markdown("[Источник: Copernicus Browser](https://browser.dataspace.copernicus.eu/)")
-with about:
-    st.header("Принципы решения")
-    st.markdown("""- **U1:** проверенный целевой акт и территория его действия.
-- **U2:** действующий полис на дату события, покрытие ЧС и подтверждение страховщика.
-- **U3:** подтверждение ущерба конкретным полям. NDVI — вспомогательный признак, а не автоматическое основание выплаты.
-- Независимость: разные организации, методы и первоисточники. Пересказ акта МЧС и оригинал акта — один первоисточник.
-- Прямое доказанное нарушение приводит к отказу, противоречие — к ручной проверке, пробелы — к запросу данных.
-- Аванс 30% — правило учебного кейса, не универсальная норма реального страхования.
+    st.write(
+        "Шербакульский район Омской области, "
+        "окрестности озера Эбейты. "
+        "Площадь исследования — 361 га. Тайл T42UXF."
+    )
 
-**Границы прототипа:** ручной ввод проверенных сведений, нет автоматической верификации URL и электронных подписей, нет блокчейна, настоящих транзакций и постоянного хранилища. Повторный перевод блокируется в пределах текущей сессии. Юридическая экспертиза и полные условия правил НСА не заменяются кодом.""")
-    st.markdown("[Официальные условия кейса](https://xn--26-dlcmzyoo.xn--p1ai/#kejs-24)")
+    st.info(
+        "Порог облачности над исследуемым полем — 20%. "
+        "Снимки с облаками, тенями или неизвестной облачностью "
+        "над полем исключаются из количественного сравнения."
+    )
+
+    try:
+        df = pd.read_csv(BASE / "data" / "ndvi.csv")
+
+        df["accepted"] = (
+            df["cloud_field_percent"].between(0, 20)
+            & (df["field_obscured"] == 0)
+        )
+
+        df["status"] = df["accepted"].map({
+            True: "Пригоден",
+            False: "Исключён"
+        })
+
+        st.subheader("Сравнение спутниковых снимков")
+
+        table = df[
+            [
+                "date",
+                "cloud_tile_percent",
+                "cloud_field_percent",
+                "ndvi_peak",
+                "status"
+            ]
+        ].rename(columns={
+            "date": "Дата",
+            "cloud_tile_percent": "Облачность тайла, %",
+            "cloud_field_percent": "Облачность поля, %",
+            "ndvi_peak": "Пик NDVI",
+            "status": "Результат фильтра"
+        })
+
+        st.dataframe(
+            table,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        valid = df[
+            df["accepted"]
+            & df["date"].str.startswith("2026")
+        ].sort_values("date")
+
+        if len(valid) >= 2:
+            before = valid.iloc[0]["ndvi_peak"]
+            after = valid.iloc[-1]["ndvi_peak"]
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric("NDVI до", f"{before:.2f}")
+            col2.metric("NDVI после", f"{after:.2f}")
+
+            if before > 0:
+                decline = (before - after) / before * 100
+                col3.metric("Снижение пика NDVI", f"{decline:.1f}%")
+
+            st.bar_chart(
+                valid.set_index("date")[["ndvi_peak"]]
+            )
+
+        st.warning(
+            "Снижение NDVI не доказывает гибель урожая "
+            "конкретного страхователя. Необходимы сведения "
+            "о культуре, наземное обследование и подтверждение ущерба."
+        )
+
+    except (OSError, ValueError, KeyError) as exc:
+        st.error(f"Ошибка чтения ndvi.csv: {exc}")
+
+    st.subheader("Спутниковые изображения")
+
+    try:
+        metadata = json.loads(
+            (BASE / "assets" / "metadata.json").read_text(
+                encoding="utf-8-sig"
+            )
+        )
+
+        cols = st.columns(2)
+
+        for i, row in enumerate(metadata):
+            path = BASE / "assets" / Path(row["file"]).name
+
+            with cols[i % 2]:
+                st.markdown(f"**{row['date']}**")
+
+                if path.is_file():
+                    st.image(str(path), use_container_width=True)
+                else:
+                    st.caption("Изображение отсутствует")
+
+                st.caption(
+                    f"Облачность тайла: {row['cloud_percent']}%. "
+                    f"{row['note']}"
+                )
+
+    except (OSError, ValueError, KeyError) as exc:
+        st.error(f"Ошибка чтения metadata.json: {exc}")
+
+    st.markdown(
+        "[Источник: Copernicus Browser]"
+        "(https://browser.dataspace.copernicus.eu/)"
+    )
+
